@@ -1,0 +1,422 @@
+# --------------------------------------
+# 🦋 Butterfly Theme - 炫酷配置
+# --------------------------------------
+
+# --------------------------------------
+# Navigation Settings
+# --------------------------------------
+nav:
+  logo:
+  display_title: true
+  display_post_title: true
+  fixed: true  # 固定导航栏
+
+menu:
+  首页: / || fas fa-home
+  归档: /archives/ || fas fa-archive
+  标签: /tags/ || fas fa-tags
+  分类: /categories/ || fas fa-folder-open
+  # 关于: /about/ || fas fa-user
+
+# --------------------------------------
+# Code Blocks Settings
+# --------------------------------------
+code_blocks:
+  theme: darker  # 炫酷暗色代码主题
+  macStyle: true  # Mac 风格代码块
+  height_limit: false
+  word_wrap: false
+  copy: true
+  language: true
+  shrink: false
+  fullpage: false
+
+# Social media links
+social:
+  fab fa-github: https://github.com/ || GitHub || '#24292e'
+  fas fa-envelope: mailto:example@gmail.com || Email || '#4a7dbe'
+
+# --------------------------------------
+# Image Settings
+# --------------------------------------
+favicon:
+avatar:
+  img: https://pic1.zhimg.com/80/v2-4b52e84e6f68e0c1e6c2c97b0e9a9a9f_720w.jpg
+  effect: true  # 头像旋转效果
+
+# 禁用默认顶部大图（使用纯色渐变背景更炫酷）
+disable_top_img: false
+
+# 使用 Unsplash 随机美图作为顶部背景
+default_top_img: https://picsum.photos/1920/1080/?random
+
+index_img: https://picsum.photos/1920/1080/?random
+archive_img: https://picsum.photos/1920/1080/?random
+tag_img: https://picsum.photos/1920/1080/?random
+category_img: https://picsum.photos/1920/1080/?random
+
+# 页脚背景
+footer_img: false
+
+# 网站背景 - 纯色
+background: "#f7f9fe"
+
+# 文章封面设置
+cover:
+  index_enable: true
+  aside_enable: true
+  archives_enable: true
+  default_cover:
+    - https://picsum.photos/800/400/?random
+
+# 404 页面
+error_404:
+  enable: true
+  subtitle: '页面没找到 😢'
+  background: https://picsum.photos/1920/1080/?random
+
+post_meta:
+  page:
+    date_type: created
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+  post:
+    position: left
+    date_type: both
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+
+# --------------------------------------
+# Index Page Settings - 主页设置
+# --------------------------------------
+index_site_info_top:
+index_top_img_height:
+
+# 🔥 打字机效果
+subtitle:
+  enable: true
+  effect: true  # 打字机效果
+  typed_option:
+    typeSpeed: 80
+    backSpeed: 50
+    backDelay: 2000
+    startDelay: 500
+    loop: true
+  source: false
+  sub:
+    - 🚀 代码改变世界，技术创造未来
+    - 🎨 分享开发经验与心得体会
+    - 💡 永远保持好奇心和学习热情
+    - ✨ 欢迎来到我的博客！
+
+# 文章列表布局 (1-7)
+# 5: 封面全宽卡片式布局
+index_layout: 5
+
+# 首页文章摘要
+index_post_content:
+  method: 3
+  length: 300
+
+# --------------------------------------
+# Post Settings
+# --------------------------------------
+toc:
+  post: true
+  page: false
+  number: true
+  expand: false
+  style_simple: false
+  scroll_percent: true
+
+post_copyright:
+  enable: true
+  decode: false
+  author_href:
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+# 打赏
+reward:
+  enable: false
+
+related_post:
+  enable: true
+  limit: 6
+  date_type: created
+
+post_pagination: 1
+
+# --------------------------------------
+# Footer Settings
+# --------------------------------------
+footer:
+  owner:
+    enable: true
+    since: 2025
+  copyright:
+    enable: true
+    version: true
+  custom_text: 用 ❤️ 和 Hexo 构建
+
+# --------------------------------------
+# Aside (侧边栏) Settings
+# --------------------------------------
+aside:
+  enable: true
+  hide: false
+  button: true
+  mobile: true
+  position: right
+  display:
+    archive: true
+    tag: true
+    category: true
+  card_author:
+    enable: true
+    description: 全栈开发者 / 代码爱好者
+    button:
+      enable: true
+      icon: fab fa-github
+      text: Follow Me
+      link: https://github.com/
+  card_announcement:
+    enable: true
+    content: 🎉 欢迎来到我的博客！<br>这里记录了我的学习笔记和技术分享，希望能对你有所帮助~
+  card_recent_post:
+    enable: true
+    limit: 5
+    sort: date
+    sort_order:
+  card_categories:
+    enable: true
+    limit: 8
+    expand: none
+  card_tags:
+    enable: true
+    limit: 40
+    color: true  # 彩色标签云
+    orderby: random
+    order: 1
+  card_archives:
+    enable: true
+    type: monthly
+    format: YYYY年MM月
+    order: -1
+    limit: 8
+  card_post_series:
+    enable: true
+    series_title: false
+    orderBy: 'date'
+    order: -1
+  card_webinfo:
+    enable: true
+    post_count: true
+    last_push_date: true
+
+# --------------------------------------
+# Bottom Right Button - 右下角按钮
+# --------------------------------------
+rightside_bottom:
+
+# 繁简转换
+translate:
+  enable: false
+
+# 阅读模式
+readmode: true
+
+# 🔥 暗黑模式
+darkmode:
+  enable: true
+  button: true
+  autoChangeMode: 1  # 跟随系统，不支持则 18:00-06:00 自动切换
+  start: 18
+  end: 6
+
+# 显示滚动百分比
+rightside_scroll_percent: true
+
+# 右下角按钮动画
+rightside_config_animation: true
+
+# --------------------------------------
+# Global Settings
+# --------------------------------------
+anchor:
+  auto_update: false
+  click_to_scroll: false
+
+# 复制时添加版权
+copy:
+  enable: true
+  copyright:
+    enable: true
+    limit_count: 150
+
+# 🔥 字数统计
+wordcount:
+  enable: true
+  post_wordcount: true
+  min2read: true
+  total_wordcount: true
+
+# 不蒜子访问统计
+busuanzi:
+  site_uv: true
+  site_pv: true
+  page_pv: true
+
+# --------------------------------------
+# 🔥 本地搜索
+# --------------------------------------
+search:
+  use: local_search
+  placeholder: 搜索文章...
+  local_search:
+    preload: false
+    top_n_per_article: 1
+    unescape: false
+    pagination:
+      enable: false
+      hitsPerPage: 8
+
+# --------------------------------------
+# Share System
+# --------------------------------------
+share:
+  use: sharejs
+  sharejs:
+    sites: facebook,x,wechat,weibo,qq
+
+# --------------------------------------
+# Comments (暂时关闭)
+# --------------------------------------
+comments:
+  use:
+  text: true
+  lazyload: false
+  count: false
+  card_post_count: false
+
+# --------------------------------------
+# 🔥 Beautify / Effect - 美化与特效
+# --------------------------------------
+
+# 🔥 主题颜色 - 蓝紫渐变风
+theme_color:
+  enable: true
+  main: "#6C63FF"
+  paginator: "#FF6B6B"
+  button_hover: "#FF6B6B"
+  text_selection: "#6C63FF"
+  link_color: "#6C63FF"
+  meta_color: "#858585"
+  hr_color: "#A4D8FA"
+  code_foreground: "#F47466"
+  code_background: "rgba(27, 31, 35, .05)"
+  toc_color: "#6C63FF"
+  blockquote_padding_color: "#6C63FF"
+  blockquote_background_color: "#6C63FF"
+  scrollbar_color: "#6C63FF"
+  meta_theme_color_light: "ffffff"
+  meta_theme_color_dark: "#0d0d0d"
+
+# 圆角 UI
+rounded_corners_ui: true
+
+# 遮罩效果
+mask:
+  header: true
+  footer: true
+
+# 🔥 加载动画
+preloader:
+  enable: true
+  source: 1  # fullpage-loading
+
+# 🔥 页面切换动画
+enter_transitions: true
+
+# 默认显示模式
+display_mode: light
+
+# 🔥 打字特效 - Power Mode
+activate_power_mode:
+  enable: true
+  colorful: true  # 彩色粒子
+  shake: false    # 不抖动（太晃眼）
+  mobile: false
+
+# 🔥 背景特效 - Canvas Ribbon 彩带
+canvas_ribbon:
+  enable: true
+  size: 200
+  alpha: 0.6
+  zIndex: -1
+  click_to_change: true
+  mobile: false
+
+# 🔥 Canvas Nest 动态线条背景
+canvas_nest:
+  enable: true
+  color: '108,99,255'  # 与主题色一致的蓝紫色
+  opacity: 0.6
+  zIndex: -1
+  count: 80
+  mobile: false
+
+# 🔥 鼠标点击烟花效果
+fireworks:
+  enable: true
+  zIndex: 9999
+  mobile: false
+
+# 🔥 鼠标点击爱心效果
+click_heart:
+  enable: true
+  mobile: false
+
+# 分割线图标
+hr_icon:
+  enable: true
+  icon: '\f0e7'  # 闪电图标
+  icon_top:
+
+# --------------------------------------
+# Lightbox - 图片灯箱
+# --------------------------------------
+lightbox: fancybox
+
+# --------------------------------------
+# PWA
+# --------------------------------------
+pwa:
+  enable: false
+
+# Instant.page - 预加载
+instantpage: true
+
+# 图片懒加载
+lazyload:
+  enable: true
+  native: false
+  field: site
+  blur: false
+
+# CDN Settings
+CDN:
+  internal_provider: local
+  third_party_provider: jsdelivr
+  version: true
+
+# --------------------------------------
+# Inject (自定义 CSS/JS)
+# --------------------------------------
+inject:
+  head:
+  bottom:
