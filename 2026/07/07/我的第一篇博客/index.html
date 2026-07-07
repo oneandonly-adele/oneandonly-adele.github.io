@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>我的第一篇博客 | My Awesome Blog</title><meta name="author" content="John Doe"><meta name="copyright" content="John Doe"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="实验一：网络软件基础1. 实验目的本次实验旨在安装并运行 Cisco Packet Tracer 网络模拟软件，通过搭建简单的局域网拓扑，理解 C&#x2F;S、B&#x2F;S、P2P 等不同网络软件架构的区别，并掌握基本的网络配置和连通性测试方法。 2. 实验环境 操作系统：Windows 11 家庭版 中文版 软件版本：Cisco Packet Tracer 9.0.0.0810  3. 实">
+<meta property="og:type" content="article">
+<meta property="og:title" content="我的第一篇博客">
+<meta property="og:url" content="https://oneandonly-adele.github.io/2026/07/07/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/index.html">
+<meta property="og:site_name" content="My Awesome Blog">
+<meta property="og:description" content="实验一：网络软件基础1. 实验目的本次实验旨在安装并运行 Cisco Packet Tracer 网络模拟软件，通过搭建简单的局域网拓扑，理解 C&#x2F;S、B&#x2F;S、P2P 等不同网络软件架构的区别，并掌握基本的网络配置和连通性测试方法。 2. 实验环境 操作系统：Windows 11 家庭版 中文版 软件版本：Cisco Packet Tracer 9.0.0.0810  3. 实">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://picsum.photos/800/400/?random">
+<meta property="article:published_time" content="2026-07-07T12:19:47.000Z">
+<meta property="article:modified_time" content="2026-07-07T13:19:02.112Z">
+<meta property="article:author" content="John Doe">
+<meta property="article:tag" content="blog, tech, code, hexo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://picsum.photos/800/400/?random"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "我的第一篇博客",
+  "url": "https://oneandonly-adele.github.io/2026/07/07/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/",
+  "image": "https://picsum.photos/800/400/?random",
+  "datePublished": "2026-07-07T12:19:47.000Z",
+  "dateModified": "2026-07-07T13:19:02.112Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "John Doe",
+      "url": "https://oneandonly-adele.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://oneandonly-adele.github.io/2026/07/07/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const isNight = hour <= 18 || hour >= 6
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', () => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":150,"languages":{"author":"作者: John Doe","link":"链接: ","source":"来源: My Awesome Blog","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '我的第一篇博客',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="My Awesome Blog" type="application/atom+xml">
+</head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (false) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div class="bg-animation" id="web_bg" style="background-color: #f7f9fe;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://pic1.zhimg.com/80/v2-4b52e84e6f68e0c1e6c2c97b0e9a9a9f_720w.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">8</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://picsum.photos/800/400/?random);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">My Awesome Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">我的第一篇博客</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">我的第一篇博客</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-07-07T12:19:47.000Z" title="发表于 2026-07-07 20:19:47">2026-07-07</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-07-07T13:19:02.112Z" title="更新于 2026-07-07 21:19:02">2026-07-07</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2.2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>7分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="实验一：网络软件基础"><a href="#实验一：网络软件基础" class="headerlink" title="实验一：网络软件基础"></a>实验一：网络软件基础</h1><h2 id="1-实验目的"><a href="#1-实验目的" class="headerlink" title="1. 实验目的"></a>1. 实验目的</h2><p>本次实验旨在安装并运行 Cisco Packet Tracer 网络模拟软件，通过搭建简单的局域网拓扑，理解 C&#x2F;S、B&#x2F;S、P2P 等不同网络软件架构的区别，并掌握基本的网络配置和连通性测试方法。</p>
+<h2 id="2-实验环境"><a href="#2-实验环境" class="headerlink" title="2. 实验环境"></a>2. 实验环境</h2><ul>
+<li><strong>操作系统</strong>：Windows 11 家庭版 中文版</li>
+<li><strong>软件版本</strong>：Cisco Packet Tracer 9.0.0.0810</li>
+</ul>
+<h2 id="3-实验过程"><a href="#3-实验过程" class="headerlink" title="3. 实验过程"></a>3. 实验过程</h2><h3 id="步骤一：下载-Cisco-Packet-Tracer"><a href="#步骤一：下载-Cisco-Packet-Tracer" class="headerlink" title="步骤一：下载 Cisco Packet Tracer"></a>步骤一：下载 Cisco Packet Tracer</h3><ol>
+<li>打开浏览器，访问 Cisco Networking Academy 官网：<a target="_blank" rel="noopener" href="https://www.netacad.com/">https://www.netacad.com/</a></li>
+<li>点击页面右上角的 “Login” 或 “注册” 按钮。</li>
+<li>按照提示完成免费账号的注册。</li>
+<li>登录后，在课程或资源页面中找到 “Packet Tracer” 下载入口。</li>
+<li>选择 PacketTracer821.exe for Windows，点击下载。</li>
+</ol>
+<blockquote>
+<p><strong>📷 截图1（待补充）</strong>：Cisco Networking Academy 官网首页或 Packet Tracer 下载页面<br><em>图注：Cisco Networking Academy 官网下载入口界面</em></p>
+</blockquote>
+<h3 id="步骤二：安装软件"><a href="#步骤二：安装软件" class="headerlink" title="步骤二：安装软件"></a>步骤二：安装软件</h3><ol>
+<li>找到下载好的安装文件，右键点击，选择 “以管理员身份运行”。</li>
+<li>在安装向导欢迎界面，点击 “Next”。</li>
+<li>选择安装语言：English</li>
+<li>阅读并接受许可协议，勾选 “I accept the agreement”，点击 “Next”。</li>
+<li>选择安装路径：D 盘</li>
+<li>点击 “Next” 继续，然后点击 “Install” 开始安装。</li>
+<li>等待安装进度条完成。</li>
+<li>点击 “Finish” 完成安装。</li>
+</ol>
+<blockquote>
+<p><strong>📷 截图2（待补充）</strong>：安装向导关键界面（可任选以下之一）<br><em>图注：Cisco Packet Tracer 安装向导界面（许可协议&#x2F;安装路径选择&#x2F;安装完成）</em></p>
+</blockquote>
+<hr>
+<h3 id="步骤三：搭建第一个局域网"><a href="#步骤三：搭建第一个局域网" class="headerlink" title="步骤三：搭建第一个局域网"></a>步骤三：搭建第一个局域网</h3><h4 id="3-1-添加设备"><a href="#3-1-添加设备" class="headerlink" title="3.1 添加设备"></a>3.1 添加设备</h4><ol>
+<li>在左侧设备工具栏中，找到 “Network Devices” 下的 “Switches”（交换机图标）。</li>
+<li>将 “2960” 型号的交换机拖拽到中央工作区。</li>
+<li>再找到 “End Devices”（终端设备），将两台 “PC”（如 PC-PT）拖拽到工作区。</li>
+</ol>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/./%E6%88%AA%E5%9B%BE3.png" alt="设备添加完成后的工作区布局"><br><em>图 3：设备添加完成后的工作区布局（1 台 2960 交换机 + 2 台 PC-PT）</em></p>
+<h4 id="3-2-连接设备"><a href="#3-2-连接设备" class="headerlink" title="3.2 连接设备"></a>3.2 连接设备</h4><ol>
+<li>点击设备工具栏中的 “Connections”（连线工具，图标为闪电或线缆）。</li>
+<li>选择 “Copper Straight-Through”（直通线）。</li>
+<li>依次点击 PC1 → 选择 FastEthernet0 端口 → 再点击交换机 → 选择某个端口（如 FastEthernet0&#x2F;1）。</li>
+<li>用同样的方法，将 PC2 连接到交换机的另一个端口（如 FastEthernet0&#x2F;2）。</li>
+</ol>
+<blockquote>
+<p><strong>📷 截图4（待补充）</strong>：所有设备用直通线互联后的完整拓扑<br><em>图注：PC1、PC2 通过直通线连接到交换机的拓扑结构（连线端点显示绿色三角表示连接正常）</em></p>
+</blockquote>
+<h4 id="3-3-配置-IP-地址"><a href="#3-3-配置-IP-地址" class="headerlink" title="3.3 配置 IP 地址"></a>3.3 配置 IP 地址</h4><p><strong>配置 PC1：</strong></p>
+<ol>
+<li>双击 PC1，在弹出的窗口中选择 “Desktop” 选项卡。</li>
+<li>点击 “IP Configuration”。</li>
+<li>在 IP Address 栏中输入 <code>192.168.1.1</code>，Subnet Mask 自动填充为 <code>255.255.255.0</code>。</li>
+<li>关闭 PC1 的配置窗口。</li>
+</ol>
+<p><strong>配置 PC2：</strong> 5. 双击 PC2，同样进入 Desktop → IP Configuration。6. 将 IP Address 设为 <code>192.168.1.2</code>，子网掩码保持 <code>255.255.255.0</code>。</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/./%E6%88%AA%E5%9B%BE5.png" alt="PC1 的 IP 配置界面"><br><em>图 5：PC1 的 IP 配置界面，IP 地址设置为 192.168.1.1，子网掩码 255.255.255.0</em></p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/./%E6%88%AA%E5%9B%BE6.png" alt="PC2 的 IP 配置界面"><br><em>图 6：PC2 的 IP 配置界面，IP 地址设置为 192.168.1.2，子网掩码 255.255.255.0</em></p>
+<h4 id="3-4-测试网络连通性"><a href="#3-4-测试网络连通性" class="headerlink" title="3.4 测试网络连通性"></a>3.4 测试网络连通性</h4><ol>
+<li>双击 PC1，进入 Desktop → Command Prompt（命令行）。</li>
+<li>输入命令：<code>ping 192.168.1.2</code></li>
+<li>观察返回结果：<ul>
+<li>如果看到 <code>Reply from 192.168.1.2: bytes=32 time&lt;1ms TTL=128</code> 等信息，说明两台 PC 通信成功。</li>
+<li>如果看到 <code>Request timed out</code>，请检查 IP 地址是否配置正确、线缆连接是否可靠。</li>
+</ul>
+</li>
+</ol>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/./%E6%88%AA%E5%9B%BE7.png" alt="PC1 ping PC2 的成功结果"><br><em>图 7：PC1 ping PC2 的成功结果界面，显示 Reply from 192.168.1.2，说明两台 PC 通信成功</em></p>
+<hr>
+<h3 id="步骤四：观察数据包流动"><a href="#步骤四：观察数据包流动" class="headerlink" title="步骤四：观察数据包流动"></a>步骤四：观察数据包流动</h3><ol>
+<li>在 Packet Tracer 右下角的仿真控制栏中，点击 “Simulation”（仿真）模式。</li>
+<li>点击 “Add Simple PDU”（添加简单数据包）按钮（信封图标）。</li>
+<li>先点击 PC1 作为源设备，再点击 PC2 作为目标设备。</li>
+<li>点击右下角的 “Auto Capture &#x2F; Play”（自动捕获&#x2F;播放）按钮。</li>
+<li>观察数据包从 PC1 出发，经过交换机，到达 PC2 的完整过程。</li>
+<li>点击某个数据包事件，可以查看数据包在各层（应用层、网络层、数据链路层等）的封装细节。</li>
+</ol>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/./%E6%88%AA%E5%9B%BE8.png" alt="Simulation 模式下的数据包流动过程"><br><em>图 8：仿真模式下数据包从 PC1 经交换机到达 PC2 的完整路径</em></p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/./%E6%88%AA%E5%9B%BE9.png" alt="数据包的协议封装细节"><br><em>图 9：点击数据包事件后展示的 PDU 信息面板，显示各层协议封装详情（OSI 模型 &#x2F; TCP&#x2F;IP 模型）</em></p>
+<hr>
+<h2 id="4-实验结果"><a href="#4-实验结果" class="headerlink" title="4. 实验结果"></a>4. 实验结果</h2><h3 id="4-1-连通性测试结果"><a href="#4-1-连通性测试结果" class="headerlink" title="4.1 连通性测试结果"></a>4.1 连通性测试结果</h3><table>
+<thead>
+<tr>
+<th>测试项</th>
+<th>源设备</th>
+<th>目标设备</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ping 连通性</td>
+<td>PC1 (192.168.1.1)</td>
+<td>PC2 (192.168.1.2)</td>
+<td>✅ 成功</td>
+</tr>
+</tbody></table>
+<h3 id="4-2-网络拓扑结果"><a href="#4-2-网络拓扑结果" class="headerlink" title="4.2 网络拓扑结果"></a>4.2 网络拓扑结果</h3><p>最终搭建完成的局域网拓扑包含：</p>
+<ul>
+<li>1 台 Cisco 2960 交换机</li>
+<li>2 台 PC（PC1: 192.168.1.1, PC2: 192.168.1.2）</li>
+<li>2 条直通铜缆（Copper Straight-Through）</li>
+</ul>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/./%E6%88%AA%E5%9B%BE10.png" alt="最终完成的网络拓扑全景"><br><em>图 10：实验最终完成的完整局域网拓扑结构</em></p>
+<hr>
+<h2 id="5-知识总结"><a href="#5-知识总结" class="headerlink" title="5. 知识总结"></a>5. 知识总结</h2><h3 id="5-1-核心概念对比"><a href="#5-1-核心概念对比" class="headerlink" title="5.1 核心概念对比"></a>5.1 核心概念对比</h3><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+<th>典型应用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C&#x2F;S 架构</td>
+<td>客户端&#x2F;服务器架构，客户端请求服务，服务器提供资源</td>
+<td>Web 服务器、数据库系统</td>
+</tr>
+<tr>
+<td>B&#x2F;S 架构</td>
+<td>浏览器&#x2F;服务器架构，通过浏览器访问服务器，无需安装客户端</td>
+<td>网页应用、在线办公</td>
+</tr>
+<tr>
+<td>P2P 架构</td>
+<td>对等网络架构，每个节点既是客户端也是服务器</td>
+<td>文件共享、即时通信</td>
+</tr>
+</tbody></table>
+<h3 id="5-2-本实验涉及的网络概念"><a href="#5-2-本实验涉及的网络概念" class="headerlink" title="5.2 本实验涉及的网络概念"></a>5.2 本实验涉及的网络概念</h3><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IP 地址</td>
+<td>网络中设备的唯一标识，如 192.168.1.1</td>
+</tr>
+<tr>
+<td>子网掩码</td>
+<td>用于划分网络地址和主机地址，如 255.255.255.0 表示前三段为网络地址</td>
+</tr>
+<tr>
+<td>交换机</td>
+<td>工作在数据链路层的网络设备，根据 MAC 地址转发数据帧</td>
+</tr>
+<tr>
+<td>直通线</td>
+<td>用于连接不同类型设备（如 PC 和交换机）的网线</td>
+</tr>
+<tr>
+<td>ping 命令</td>
+<td>基于 ICMP 协议的网络诊断工具，用于测试主机之间的可达性</td>
+</tr>
+<tr>
+<td>PDU</td>
+<td>协议数据单元，数据在各层封装后的单位</td>
+</tr>
+</tbody></table>
+<h3 id="5-3-OSI-TCP-IP-模型对照"><a href="#5-3-OSI-TCP-IP-模型对照" class="headerlink" title="5.3 OSI &#x2F; TCP&#x2F;IP 模型对照"></a>5.3 OSI &#x2F; TCP&#x2F;IP 模型对照</h3><table>
+<thead>
+<tr>
+<th>OSI 模型层</th>
+<th>TCP&#x2F;IP 模型层</th>
+<th>典型协议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>应用层</td>
+<td>应用层</td>
+<td>HTTP, DNS, FTP</td>
+</tr>
+<tr>
+<td>表示层</td>
+<td>应用层</td>
+<td>—</td>
+</tr>
+<tr>
+<td>会话层</td>
+<td>应用层</td>
+<td>—</td>
+</tr>
+<tr>
+<td>传输层</td>
+<td>传输层</td>
+<td>TCP, UDP</td>
+</tr>
+<tr>
+<td>网络层</td>
+<td>网络层</td>
+<td>IP, ICMP</td>
+</tr>
+<tr>
+<td>数据链路层</td>
+<td>网络接入层</td>
+<td>Ethernet</td>
+</tr>
+<tr>
+<td>物理层</td>
+<td>网络接入层</td>
+<td>铜缆、光纤</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="6-出现问题及解决方案"><a href="#6-出现问题及解决方案" class="headerlink" title="6. 出现问题及解决方案"></a>6. 出现问题及解决方案</h2><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>原因分析</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>官网访问速度慢</td>
+<td>Cisco Networking Academy 为国外网站，网络延迟较高</td>
+<td>使用国内镜像源下载或错峰访问</td>
+</tr>
+<tr>
+<td>安装包下载失败</td>
+<td>浏览器拦截或网络不稳定</td>
+<td>检查浏览器下载设置，切换网络后重新下载</td>
+</tr>
+<tr>
+<td>ping 超时无响应</td>
+<td>IP 地址配置错误或网线连接未生效</td>
+<td>逐一检查 IP 是否在同一网段，确认连线端点指示灯为绿色</td>
+</tr>
+<tr>
+<td>Simulation 模式无数据显示</td>
+<td>未正确添加 PDU 或未启动捕获</td>
+<td>确认已添加 Simple PDU 并点击 Auto Capture&#x2F;Play</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="7-心得体会"><a href="#7-心得体会" class="headerlink" title="7. 心得体会"></a>7. 心得体会</h2><p>通过本次实验，我成功安装并使用了 Cisco Packet Tracer 网络模拟软件，亲手搭建了一个简单的局域网拓扑，并完成了 IP 地址配置和连通性测试。在技术层面，我加深了对 IP 地址、子网掩码、交换机工作原理以及 OSI&#x2F;TCP&#x2F;IP 模型的理解，掌握了 ping 命令和 Packet Tracer 仿真模式的使用方法。这些基础的网络知识和动手实践能力，是后续学习更复杂的网络架构和协议的基础。</p>
+<p>从更宏观的视角来看，Cisco Packet Tracer 作为一款国际知名的网络模拟软件，体现了国外在网络教育工具领域的深厚积累。然而，我也注意到国内如华为的 eNSP、H3C 的 HCL 等网络模拟平台正在快速发展，逐步缩小与国际领先水平之间的差距。作为未来的软件工程师，我认识到技术自主可控的重要性，应当关注国产工具的发展，积极参与技术交流与社区贡献，为中国软件生态建设添砖加瓦。</p>
+<hr>
+<blockquote>
+<p><strong>📷 截图汇总</strong>：本实验共需 10 张截图</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>内容</th>
+<th>位置</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Cisco 官网下载页面</td>
+<td>步骤一</td>
+<td>待补充</td>
+</tr>
+<tr>
+<td>2</td>
+<td>安装向导界面</td>
+<td>步骤二</td>
+<td>待补充</td>
+</tr>
+<tr>
+<td>3</td>
+<td>设备添加后的工作区</td>
+<td>3.1</td>
+<td>✅ 已插入</td>
+</tr>
+<tr>
+<td>4</td>
+<td>连线完成后的完整拓扑</td>
+<td>3.2</td>
+<td>待补充</td>
+</tr>
+<tr>
+<td>5</td>
+<td>PC1 IP 配置界面</td>
+<td>3.3</td>
+<td>✅ 已插入</td>
+</tr>
+<tr>
+<td>6</td>
+<td>PC2 IP 配置界面</td>
+<td>3.3</td>
+<td>✅ 已插入</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ping 连通性测试结果</td>
+<td>3.4</td>
+<td>✅ 已插入</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Simulation 模式数据包流动</td>
+<td>步骤四</td>
+<td>✅ 已插入</td>
+</tr>
+<tr>
+<td>9</td>
+<td>数据包协议封装详情</td>
+<td>步骤四</td>
+<td>✅ 已插入</td>
+</tr>
+<tr>
+<td>10</td>
+<td>最终完整拓扑全景</td>
+<td>4. 实验结果</td>
+<td>✅ 已插入</td>
+</tr>
+</tbody></table>
+</blockquote>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://oneandonly-adele.github.io">John Doe</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://oneandonly-adele.github.io/2026/07/07/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/">https://oneandonly-adele.github.io/2026/07/07/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://oneandonly-adele.github.io" target="_blank">My Awesome Blog</a>！</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="https://picsum.photos/800/400/?random" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/07/07/hello-world/" title="Hello World"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://picsum.photos/800/400/?random" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Hello World</div></div><div class="info-2"><div class="info-item-1">Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub. Quick StartCreate a new post1$ hexo new &quot;My New Post&quot;  More info: Writing Run server1$ hexo ...</div></div></div></a><a class="pagination-related" href="/2026/07/06/css-animations/" title="用 CSS 打造炫酷动画效果"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://picsum.photos/800/400/?random=2" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">用 CSS 打造炫酷动画效果</div></div><div class="info-2"><div class="info-item-1">现代网页设计中，动画效果已经成为提升用户体验的重要手段。CSS 提供了强大的动画能力，让我们不用 JavaScript 也能实现各种炫酷的效果。 1. 霓虹灯闪烁效果123456789101112131415161718192021222324252627282930.neon-text &#123;  color: #fff;  text-shadow:    0 0 7px #fff,    0 0 10px #fff,    0 0 21px #fff,    0 0 42px #0fa,    0 0 82px #0fa,    0 0 92px #0fa,    0 0 102...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://pic1.zhimg.com/80/v2-4b52e84e6f68e0c1e6c2c97b0e9a9a9f_720w.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">John Doe</div><div class="author-info-description">全栈开发者 / 代码爱好者</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">8</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:example@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">🎉 欢迎来到我的博客！<br>这里记录了我的学习笔记和技术分享，希望能对你有所帮助~</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%AE%9E%E9%AA%8C%E4%B8%80%EF%BC%9A%E7%BD%91%E7%BB%9C%E8%BD%AF%E4%BB%B6%E5%9F%BA%E7%A1%80"><span class="toc-number">1.</span> <span class="toc-text">实验一：网络软件基础</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%AE%9E%E9%AA%8C%E7%9B%AE%E7%9A%84"><span class="toc-number">1.1.</span> <span class="toc-text">1. 实验目的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83"><span class="toc-number">1.2.</span> <span class="toc-text">2. 实验环境</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E5%AE%9E%E9%AA%8C%E8%BF%87%E7%A8%8B"><span class="toc-number">1.3.</span> <span class="toc-text">3. 实验过程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4%E4%B8%80%EF%BC%9A%E4%B8%8B%E8%BD%BD-Cisco-Packet-Tracer"><span class="toc-number">1.3.1.</span> <span class="toc-text">步骤一：下载 Cisco Packet Tracer</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4%E4%BA%8C%EF%BC%9A%E5%AE%89%E8%A3%85%E8%BD%AF%E4%BB%B6"><span class="toc-number">1.3.2.</span> <span class="toc-text">步骤二：安装软件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4%E4%B8%89%EF%BC%9A%E6%90%AD%E5%BB%BA%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%B1%80%E5%9F%9F%E7%BD%91"><span class="toc-number">1.3.3.</span> <span class="toc-text">步骤三：搭建第一个局域网</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-%E6%B7%BB%E5%8A%A0%E8%AE%BE%E5%A4%87"><span class="toc-number">1.3.3.1.</span> <span class="toc-text">3.1 添加设备</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-%E8%BF%9E%E6%8E%A5%E8%AE%BE%E5%A4%87"><span class="toc-number">1.3.3.2.</span> <span class="toc-text">3.2 连接设备</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-%E9%85%8D%E7%BD%AE-IP-%E5%9C%B0%E5%9D%80"><span class="toc-number">1.3.3.3.</span> <span class="toc-text">3.3 配置 IP 地址</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-4-%E6%B5%8B%E8%AF%95%E7%BD%91%E7%BB%9C%E8%BF%9E%E9%80%9A%E6%80%A7"><span class="toc-number">1.3.3.4.</span> <span class="toc-text">3.4 测试网络连通性</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4%E5%9B%9B%EF%BC%9A%E8%A7%82%E5%AF%9F%E6%95%B0%E6%8D%AE%E5%8C%85%E6%B5%81%E5%8A%A8"><span class="toc-number">1.3.4.</span> <span class="toc-text">步骤四：观察数据包流动</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E5%AE%9E%E9%AA%8C%E7%BB%93%E6%9E%9C"><span class="toc-number">1.4.</span> <span class="toc-text">4. 实验结果</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E8%BF%9E%E9%80%9A%E6%80%A7%E6%B5%8B%E8%AF%95%E7%BB%93%E6%9E%9C"><span class="toc-number">1.4.1.</span> <span class="toc-text">4.1 连通性测试结果</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E7%BD%91%E7%BB%9C%E6%8B%93%E6%89%91%E7%BB%93%E6%9E%9C"><span class="toc-number">1.4.2.</span> <span class="toc-text">4.2 网络拓扑结果</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E7%9F%A5%E8%AF%86%E6%80%BB%E7%BB%93"><span class="toc-number">1.5.</span> <span class="toc-text">5. 知识总结</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E5%AF%B9%E6%AF%94"><span class="toc-number">1.5.1.</span> <span class="toc-text">5.1 核心概念对比</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E6%9C%AC%E5%AE%9E%E9%AA%8C%E6%B6%89%E5%8F%8A%E7%9A%84%E7%BD%91%E7%BB%9C%E6%A6%82%E5%BF%B5"><span class="toc-number">1.5.2.</span> <span class="toc-text">5.2 本实验涉及的网络概念</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-OSI-TCP-IP-%E6%A8%A1%E5%9E%8B%E5%AF%B9%E7%85%A7"><span class="toc-number">1.5.3.</span> <span class="toc-text">5.3 OSI &#x2F; TCP&#x2F;IP 模型对照</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E5%87%BA%E7%8E%B0%E9%97%AE%E9%A2%98%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88"><span class="toc-number">1.6.</span> <span class="toc-text">6. 出现问题及解决方案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E5%BF%83%E5%BE%97%E4%BD%93%E4%BC%9A"><span class="toc-number">1.7.</span> <span class="toc-text">7. 心得体会</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/07/07/hello-world/" title="Hello World"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://picsum.photos/800/400/?random" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hello World"/></a><div class="content"><a class="title" href="/2026/07/07/hello-world/" title="Hello World">Hello World</a><time datetime="2026-07-07T12:46:50.018Z" title="发表于 2026-07-07 20:46:50">2026-07-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/07/07/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" title="我的第一篇博客"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://picsum.photos/800/400/?random" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="我的第一篇博客"/></a><div class="content"><a class="title" href="/2026/07/07/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" title="我的第一篇博客">我的第一篇博客</a><time datetime="2026-07-07T12:19:47.000Z" title="发表于 2026-07-07 20:19:47">2026-07-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/07/06/css-animations/" title="用 CSS 打造炫酷动画效果"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://picsum.photos/800/400/?random=2" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="用 CSS 打造炫酷动画效果"/></a><div class="content"><a class="title" href="/2026/07/06/css-animations/" title="用 CSS 打造炫酷动画效果">用 CSS 打造炫酷动画效果</a><time datetime="2026-07-06T02:15:00.000Z" title="发表于 2026-07-06 10:15:00">2026-07-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/07/05/javascript-tips/" title="JavaScript 实用技巧大全"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://picsum.photos/800/400/?random=1" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="JavaScript 实用技巧大全"/></a><div class="content"><a class="title" href="/2026/07/05/javascript-tips/" title="JavaScript 实用技巧大全">JavaScript 实用技巧大全</a><time datetime="2026-07-05T06:30:00.000Z" title="发表于 2026-07-05 14:30:00">2026-07-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/07/04/python-data-analysis/" title="Python 数据分析入门指南"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://picsum.photos/800/400/?random=3" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Python 数据分析入门指南"/></a><div class="content"><a class="title" href="/2026/07/04/python-data-analysis/" title="Python 数据分析入门指南">Python 数据分析入门指南</a><time datetime="2026-07-04T01:00:00.000Z" title="发表于 2026-07-04 09:00:00">2026-07-04</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By John Doe</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.5</a></span></div><div class="footer_custom_text">用 ❤️ 和 Hexo 构建</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-ribbon.min.js" size="200" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script id="canvas_nest" defer="defer" color="108,99,255" opacity="0.6" zIndex="-1" count="80" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-heart" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/click-heart.min.js" async="async" mobile="false"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.5"></script></div></div></body></html>
